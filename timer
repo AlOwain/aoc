@@ -2,11 +2,12 @@
 
 let start: datetime = (date now)
 loop {
+  sleep 1sec
+
   let now: datetime = (date now)
   let diff: datetime = 1970-01-01 + ($now - $start) | format date "%H:%M:%S"
 
   clear
   print $diff
-  print $diff | save .time
-  sleep 1sec
+  $diff | save -f time
 }
